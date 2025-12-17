@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lomova production</title>
+    <meta name="description" content="Продюсер эмоций вашей аудитории">
+    <meta name="author" content="Ломова Анна">
+    <meta name="keywords" content="продюсер, продающее видео">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #017b4c;
+            --primary-dark: #830676;
+            --accent: #dee87f;
+            --bg-light: #F8F9FC;
+            --bg-white: #FFFFFF;
+            --text-dark: #1a0c18;
+            --text-muted: #3d0021;
+            --border: #E2E8F0;
+            --shadow: 0 4px 16px rgba(91, 127, 232, 0.12);
+            --shadow-lg: 0 8px 32px rgba(91, 127, 232, 0.16);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* навигация */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+            margin-bottom: 2rem;
+            object-fit: cover;
+            box-shadow: 0 0 40px rgba(155, 127, 232, 0.4);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .hero h3 {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: normal;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            margin: 0.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.5rem 1.5rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* секции */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bg-white {
+            background: var(--bg-white);
+        }
+
+        /* карточки */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* списки */
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skills-list li::before {
+            content: "★";
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .courses-list, .achievements-list {
+            list-style: disc;
+            margin-left: 2rem;
+            color: var(--text-muted);
+        }
+
+        .courses-list li, .achievements-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* бейджи */
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            background: var(--bg-light);
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .badges-container {
+            margin-top: 1rem;
+        }
+
+        /* контакты */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--primary);
+            background: var(--bg-light);
+        }
+
+        .note {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        .footer-small {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header с навигацией -->
+    <header>
+        <nav>
+            <div class="logo">VITALIK</div>
+            <ul>
+                <li><a href="#about">Кто я?</a></li>
+                <li><a href="#skills">Мой путь</a></li>
+                <li><a href="#projects">Проекты</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main контент -->
+    <main>
+        <!-- Hero секция -->
+        <section class="hero">
+            <div class="hero-content">
+                <img src="https://sun9-46.userapi.com/s/v1/ig2/mwYA7968Xb8AHnHAFVuLflFTJboIHcvfmmX_h2BPEMJtensMfAmuz1tEBI2wJ-kJO4u5CDgUr7c9JiDhLlxMXWCa.jpg?quality=95&as=32x48,48x72,72x108,108x162,160x240,240x360,360x540,480x720,540x810,640x960,720x1080,1080x1620,1280x1920,1440x2160,1707x2560&from=bu&cs=1707x0" 
+                     alt="Ломова Анна продюсер" 
+                     class="profile-photo">
+                <h1>Ломова Анна</h1>
+                <h3>Продюсер уровня Тарантино</h3>
+                <p>
+                    Создаю продающие видео, которые позволяют совершить новый вдох вашим аккаунтам и вызывают интерес у органов здравоохранения.
+                </p>
+                <div>
+                    <a href="#contact" class="btn btn-primary">Связаться</a>
+                    <a href="#projects" class="btn btn-secondary">Мои проекты</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- О себе -->
+        <section id="about" class="bg-white">
+            <h2>Кто я?</h2>
+            <article class="card">
+                <p style="margin-bottom: 1rem;">
+                   Меня зовут Анна Ломова и я ломаю границы виденья! Умудряюсь создавать видеокартины, которые известны во всём Лос-Анджелесе, при этом находясь в Иркутске.
+                </p>
+                <p>
+                    Особенно у меня получается жарить яичницу! Кстати я сняла на эту тему рилс, который залетел на 50 просмотров!
+                </p>
+                <p>
+                    В свободное время общаюсь со Стенли Кубиком.
+                </p>
+            </article>
+        </section>
+
+        <!-- Проекты -->
+        <section id="projects">
+            <h2>Мои проекты</h2>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Фильм достойный Оскара</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                    Сняла фильм, который восхищает, удивляет и вызывает множество вопросов у здравоохранительных органов. Фильм удостоен премии Оскара. Я лично присутсвовала на этом событии, правда это было в 4 фазе сна.
+                    
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <a href="https://rutube.ru/video/87c72525c80e6c3a28f47c6beab13db0/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                            Ошарашется 
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>Лучшая реклама за всю историю</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                    Создание рекламного ролика, который цитировала вся страна, которая снилась людям на протяжении всего 21 века. Рекламы, которую поют детишкам на ночь...
+                    
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <a href="https://rutube.ru/video/91d9178806a199f58ddd8e35071fe407/?ysclid=mja97qdb4e328796442" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                            Ознакомиться 
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>Видео, которое сделало 5000+ продаж</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                        Автор видео улетел навсегда из страны. Потому что купил вилу на Богамах. И кое что еще...
+                    
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <a href="https://super.ru/celebrity-news/16787" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                            Ознакомиться (обязательно!!)
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contact" class="bg-white">
+            <h2>Свяжитесь со мной</h2>
+            
+            <div class="card">
+                <div class="contact-grid">
+                    <div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:lololololomovanna@gmail.com">lololololomovanna@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div>
+                                <h4>Телефон</h4>
+                                <a href="tel:+78005553535">8 800 555 3535</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h4>Локация</h4>
+                                <p style="color: var(--text-muted);">Лос-Анджелес. Иркутск.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 style="margin-bottom: 1rem;">Социальные сети</h3>
+                        
+                        <div class="social-links">
+                            <a href="https://ru.wikipedia.org/wiki/Тарантино,_Квентин" class="social-link" target="_blank" rel="noopener noreferrer">
+                                <span style="font-size: 1.5rem;">💻</span>
+                                <span>Wikipedia</span>
+                            </a>
+                        </div>
+
+                        <div class="note">
+                            Все совпадения случайны и не имеют никакой истины.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Ломова Анна. Все права защищены.</p>
+    </footer>
+</body>
+</html>
